@@ -1,0 +1,141 @@
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f2f5f9;
+}
+
+/* Navbar */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:#007bff;
+    color:white;
+}
+
+.navbar nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.main-content {
+    display: flex;
+    flex-wrap: wrap; /* Allows stacking on mobile */
+    min-height: 80vh; /* Adjust height as needed */
+}
+
+/* Hero Section */
+
+.hero {
+    flex: 1; /* Takes up equal space */
+    min-width: 350px; /* Prevents it from getting too squashed */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(to right, #007bff, #00c6ff);
+    color: white;
+}
+
+.hero h2{
+    font-size:40px;
+}
+
+.cta{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:white;
+    color:#007bff;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+/* Chat Section */
+
+.chat-section {
+    flex: 1; /* Takes up equal space */
+    min-width: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background-color: #0056b3;
+}
+
+
+/* Chat Container */
+
+.chat-container {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    padding: 20px;
+}
+
+.chatbox{
+    height:350px;
+    overflow-y:auto;
+    border:1px solid #ddd;
+    padding:10px;
+    margin-bottom:10px;
+}
+
+.message{
+    margin:8px 0;
+    padding:8px;
+    border-radius:6px;
+}
+
+.user{
+    background:#007bff;
+    color:white;
+    text-align:right;
+}
+
+.bot{
+    background:#e9ecef;
+}
+
+.input-area{
+    display:flex;
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    margin-left:5px;
+    padding:10px 15px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#222;
+    color:white;
+}
