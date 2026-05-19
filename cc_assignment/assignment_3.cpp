@@ -39,6 +39,79 @@ bool compareJob(Job a, Job b) {
     return a.profit > b.profit;
 }
 
+
+
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Job {
+    int id, deadline, profit;
+};
+
+// Comparator: sort by profit descending
+bool cmp(Job a, Job b) {
+    return a.profit > b.profit;
+}
+
+void jobScheduling(vector<Job> &jobs) {
+    int n = jobs.size();
+
+    // Step 1: Sort by profit
+    sort(jobs.begin(), jobs.end(), cmp);
+
+    // Find max deadline
+    int maxDeadline = 0;
+    for (auto job : jobs)
+        maxDeadline = max(maxDeadline, job.deadline);
+
+    // Create slots
+    vector<int> slot(maxDeadline + 1, -1);
+
+    int totalProfit = 0;
+
+    // Step 2: Assign jobs
+    for (auto job : jobs) {
+        for (int j = job.deadline; j > 0; j--) {
+            if (slot[j] == -1) {
+                slot[j] = job.id;
+                totalProfit += job.profit;
+                break;
+            }
+        }
+    }
+
+    // Output
+    cout << "Jobs done: ";
+    for (int i = 1; i <= maxDeadline; i++) {
+        if (slot[i] != -1)
+            cout << slot[i] << " ";
+    }
+    cout << "\nTotal Profit: " << totalProfit << endl;
+}
+
+int main() {
+    vector<Job> jobs = {
+        {1, 2, 100},
+        {2, 1, 50},
+        {3, 2, 10},
+        {4, 1, 20},
+        {5, 3, 30}
+    };
+
+    jobScheduling(jobs);
+
+    return 0;
+}
+
+
+
+
+
+
+
 void jobScheduling() {
     int n;
     cout << "Enter number of jobs: ";
